@@ -5,6 +5,7 @@ import org.springframework.data.jpa.repository.Query;
 import ro.ubm.paw.medmonitor.model.Pacient;
 
 import java.util.List;
+import java.util.Optional;
 
 public interface PacientRepository extends JpaRepository<Pacient, Long> {
 
@@ -12,4 +13,6 @@ public interface PacientRepository extends JpaRepository<Pacient, Long> {
     List<Pacient> findByMedicId(Long medicId);
 
     boolean existsByIdAndUtilizatorEmail(Long id, String email);
+
+    Optional<Pacient> findByUtilizatorEmail(String email);
 }

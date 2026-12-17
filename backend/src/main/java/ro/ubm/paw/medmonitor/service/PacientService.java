@@ -5,6 +5,8 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.server.ResponseStatusException;
 import ro.ubm.paw.medmonitor.dto.PacientResponse;
+import ro.ubm.paw.medmonitor.model.Medic;
+import ro.ubm.paw.medmonitor.model.Pacient;
 import ro.ubm.paw.medmonitor.repository.MedicRepository;
 import ro.ubm.paw.medmonitor.repository.PacientRepository;
 
@@ -29,5 +31,18 @@ public class PacientService {
         return pacientRepository.findByMedicId(medicId).stream()
                 .map(PacientResponse::din)
                 .toList();
+    }
+
+    @Transactional
+    public PacientResponse adaugaLaMedic(Long medicId, String emailPacient) {
+        Medic medic = medicRepository.findById(medicId)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Medicul nu exista"));
+        Pacient pacient = pacientRepository.findByUtilizatorEmail(emailPacient)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Nu exista pacient cu acest email"));
+        // add() intoarce false daca pacientul era deja in lista
+        if (!medic.getPacienti().add(pacient)) {
+            throw new ResponseStatusException(HttpStatus.CONFLICT, "Pacientul este deja in lista");
+        }
+        return PacientResponse.din(pacient);
     }
 }

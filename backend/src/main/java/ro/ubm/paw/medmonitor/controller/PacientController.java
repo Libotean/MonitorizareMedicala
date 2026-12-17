@@ -1,10 +1,10 @@
 package ro.ubm.paw.medmonitor.controller;
 
+import jakarta.validation.Valid;
+import org.springframework.http.HttpStatus;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
+import ro.ubm.paw.medmonitor.dto.AdaugaPacientRequest;
 import ro.ubm.paw.medmonitor.dto.PacientResponse;
 import ro.ubm.paw.medmonitor.service.AccesService;
 import ro.ubm.paw.medmonitor.service.PacientService;
@@ -27,5 +27,13 @@ public class PacientController {
     public List<PacientResponse> aiMedicului(@PathVariable Long medicId, @AuthenticationPrincipal String email) {
         accesService.verificaMedic(medicId, email);
         return pacientService.aiMedicului(medicId);
+    }
+
+    @PostMapping
+    @ResponseStatus(HttpStatus.CREATED)
+    public PacientResponse adauga(@PathVariable Long medicId, @Valid @RequestBody AdaugaPacientRequest req,
+                                  @AuthenticationPrincipal String email) {
+        accesService.verificaMedic(medicId, email);   // un medic isi modifica doar propria lista
+        return pacientService.adaugaLaMedic(medicId, req.email());
     }
 }
