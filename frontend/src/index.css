@@ -26,6 +26,15 @@ a:hover { color: #555555; }
 
 .formular { width: 100%; max-width: 360px; display: flex; flex-direction: column; gap: 18px; }
 .formular h1 { margin: 0 0 8px; font-size: 24px; }
+.formular.lat { max-width: 420px; }
+.titlu { display: flex; flex-direction: column; gap: 6px; margin-bottom: 8px; }
+.titlu h1 { margin: 0; }
+
+.doua-coloane { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+/* pe telefon: o singura coloana */
+@media (max-width: 480px) {
+  .doua-coloane { grid-template-columns: 1fr; }
+}
 
 .camp { display: flex; flex-direction: column; gap: 6px; }
 .camp label { font-size: 14px; }
@@ -54,3 +63,6 @@ button:disabled { opacity: 0.6; cursor: default; }
 
 .eroare { margin: 0; padding: 10px 12px; border: 1px solid #DD0000; color: #DD0000; font-size: 14px; }
 .nota { margin: 0; font-size: 14px; color: #555555; }
+.ajutor { margin: 0; font-size: 13px; color: #555555; }
+.eroare-camp { margin: 0; font-size: 13px; font-weight: 600; color: #DD0000; }
+input[aria-invalid="true"] { border: 2px solid #DD0000; }
