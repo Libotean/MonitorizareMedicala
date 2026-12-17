@@ -1,4 +1,4 @@
-﻿/* stil simplu, dupa canvas: alb/negru/gri, font de sistem */
+/* stil simplu, dupa canvas: alb/negru/gri, font de sistem */
 body {
   margin: 0;
   font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
@@ -22,7 +22,7 @@ a:hover { color: #555555; }
 .logo { font-weight: 700; font-size: 17px; }
 
 .centru { flex: 1; display: flex; align-items: center; justify-content: center; padding: 48px 16px; }
-.continut { padding: 32px; }
+.continut { width: 100%; max-width: 1040px; margin: 0 auto; padding: 32px; box-sizing: border-box; }
 
 .formular { width: 100%; max-width: 360px; display: flex; flex-direction: column; gap: 18px; }
 .formular h1 { margin: 0 0 8px; font-size: 24px; }
@@ -66,3 +66,24 @@ button:disabled { opacity: 0.6; cursor: default; }
 .ajutor { margin: 0; font-size: 13px; color: #555555; }
 .eroare-camp { margin: 0; font-size: 13px; font-weight: 600; color: #DD0000; }
 input[aria-invalid="true"] { border: 2px solid #DD0000; }
+
+/* panoul medicului */
+.antet-dreapta { display: flex; align-items: center; gap: 16px; }
+.gri { color: #555555; }
+.sectiune { margin-top: 32px; }
+.sectiune h2 { font-size: 18px; margin: 0 0 12px; }
+.titlu-alerte { color: #DD0000; }
+
+/* pe telefon tabelul se deruleaza lateral, nu iese din pagina */
+.tabel { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 15px; }
+th, td { padding: 12px; text-align: left; border-bottom: 1px solid #E5E5E5; white-space: nowrap; }
+th { font-size: 14px; font-weight: 600; color: #555555; }
+.valoare-alerta { font-weight: 700; color: #DD0000; }
+button.mic { min-height: 36px; }
+
+.adauga { display: flex; align-items: flex-end; gap: 12px; flex-wrap: wrap; margin-top: 20px; }
+.adauga input { width: 280px; max-width: 100%; }
+
+/* text citit doar de screen reader */
+.ascuns { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }

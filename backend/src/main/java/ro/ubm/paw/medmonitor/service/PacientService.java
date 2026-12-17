@@ -7,6 +7,7 @@ import org.springframework.web.server.ResponseStatusException;
 import ro.ubm.paw.medmonitor.dto.PacientResponse;
 import ro.ubm.paw.medmonitor.model.Medic;
 import ro.ubm.paw.medmonitor.model.Pacient;
+import ro.ubm.paw.medmonitor.repository.MasuratoareRepository;
 import ro.ubm.paw.medmonitor.repository.MedicRepository;
 import ro.ubm.paw.medmonitor.repository.PacientRepository;
 
@@ -18,10 +19,13 @@ public class PacientService {
 
     private final PacientRepository pacientRepository;
     private final MedicRepository medicRepository;
+    private final MasuratoareRepository masuratoareRepository;
 
-    public PacientService(PacientRepository pacientRepository, MedicRepository medicRepository) {
+    public PacientService(PacientRepository pacientRepository, MedicRepository medicRepository,
+                          MasuratoareRepository masuratoareRepository) {
         this.pacientRepository = pacientRepository;
         this.medicRepository = medicRepository;
+        this.masuratoareRepository = masuratoareRepository;
     }
 
     public List<PacientResponse> aiMedicului(Long medicId) {
@@ -29,7 +33,7 @@ public class PacientService {
             throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Medicul nu exista");
         }
         return pacientRepository.findByMedicId(medicId).stream()
-                .map(PacientResponse::din)
+                .map(this::cuUltimaMasuratoare)
                 .toList();
     }
 
@@ -43,6 +47,11 @@ public class PacientService {
         if (!medic.getPacienti().add(pacient)) {
             throw new ResponseStatusException(HttpStatus.CONFLICT, "Pacientul este deja in lista");
         }
-        return PacientResponse.din(pacient);
+        return cuUltimaMasuratoare(pacient);
+    }
+
+    // shortcut: o interogare in plus pentru fiecare pacient (N+1), ok la zeci de pacienti; la sute, o singura interogare cu toate ultimele masuratori
+    private PacientResponse cuUltimaMasuratoare(Pacient p) {
+        return PacientResponse.din(p, masuratoareRepository.findFirstByPacientIdOrderByMasuratLaDesc(p.getId()).orElse(null));
     }
 }
