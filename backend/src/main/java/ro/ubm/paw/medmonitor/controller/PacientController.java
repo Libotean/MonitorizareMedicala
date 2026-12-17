@@ -12,7 +12,7 @@ import ro.ubm.paw.medmonitor.service.PacientService;
 import java.util.List;
 
 @RestController
-@RequestMapping("/api/medici/{medicId}/pacienti")
+@RequestMapping("/api")
 public class PacientController {
 
     private final PacientService pacientService;
@@ -23,17 +23,24 @@ public class PacientController {
         this.accesService = accesService;
     }
 
-    @GetMapping
+    @GetMapping("/medici/{medicId}/pacienti")
     public List<PacientResponse> aiMedicului(@PathVariable Long medicId, @AuthenticationPrincipal String email) {
         accesService.verificaMedic(medicId, email);
         return pacientService.aiMedicului(medicId);
     }
 
-    @PostMapping
+    @PostMapping("/medici/{medicId}/pacienti")
     @ResponseStatus(HttpStatus.CREATED)
     public PacientResponse adauga(@PathVariable Long medicId, @Valid @RequestBody AdaugaPacientRequest req,
                                   @AuthenticationPrincipal String email) {
         accesService.verificaMedic(medicId, email);   // un medic isi modifica doar propria lista
         return pacientService.adaugaLaMedic(medicId, req.email());
+    }
+
+    // datele unui pacient (nume, ultima masuratoare): pentru pacientul insusi sau medicul lui
+    @GetMapping("/pacienti/{pacientId}")
+    public PacientResponse unul(@PathVariable Long pacientId, @AuthenticationPrincipal String email) {
+        accesService.verificaPacient(pacientId, email);
+        return pacientService.unul(pacientId);
     }
 }

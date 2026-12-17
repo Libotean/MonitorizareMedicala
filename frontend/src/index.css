@@ -87,3 +87,17 @@ button.mic { min-height: 36px; }
 
 /* text citit doar de screen reader */
 .ascuns { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* pagina pacientului */
+.stiva-mare { display: flex; flex-direction: column; gap: 40px; }
+.stiva { display: flex; flex-direction: column; gap: 16px; }
+.stiva h2, .stiva-mare h2 { font-size: 17px; margin: 0 0 4px; }
+.fara-margine { margin: 0 0 4px; }
+.grafice { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; }
+.grafic { border: 1px solid #DDDDDD; border-radius: 4px; padding: 16px; display: flex; flex-direction: column; gap: 8px; }
+.grafic-cap { display: flex; justify-content: space-between; align-items: baseline; font-size: 14px; }
+.grafic-valoare { font-size: 20px; font-weight: 700; }
+.grafic-gol { height: 100px; display: flex; align-items: center; }
+.campuri { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 16px; }
+button.stanga { align-self: flex-start; }
+.rau { font-weight: 700; }

@@ -25,3 +25,9 @@ export function timpTrecut(text) {
 
 // 36.7 -> "36,7"
 export const cuVirgula = (n) => String(n).replace('.', ',')
+
+// "06.12.2026 09:15"
+export function dataOra(text) {
+  const d = new Date(text)
+  return `${doua(d.getDate())}.${doua(d.getMonth() + 1)}.${d.getFullYear()} ${doua(d.getHours())}:${doua(d.getMinutes())}`
+}

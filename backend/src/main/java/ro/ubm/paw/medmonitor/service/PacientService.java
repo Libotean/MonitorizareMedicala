@@ -37,6 +37,12 @@ public class PacientService {
                 .toList();
     }
 
+    public PacientResponse unul(Long pacientId) {
+        Pacient pacient = pacientRepository.findById(pacientId)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Pacientul nu exista"));
+        return cuUltimaMasuratoare(pacient);
+    }
+
     @Transactional
     public PacientResponse adaugaLaMedic(Long medicId, String emailPacient) {
         Medic medic = medicRepository.findById(medicId)
