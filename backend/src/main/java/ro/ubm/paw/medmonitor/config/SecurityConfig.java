@@ -34,6 +34,8 @@ public class SecurityConfig {
                 .exceptionHandling(e -> e.authenticationEntryPoint(new HttpStatusEntryPoint(HttpStatus.UNAUTHORIZED)))
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers("/api/auth/**", "/error").permitAll()
+                        // handshake-ul WebSocket nu poate avea token; autentificarea se face la STOMP CONNECT
+                        .requestMatchers("/ws/**").permitAll()
                         .requestMatchers("/api/medici/**", "/api/alerte/**").hasRole("MEDIC")
                         .requestMatchers(HttpMethod.POST, "/api/pacienti/*/masuratori").hasRole("PACIENT")
                         .anyRequest().authenticated())
