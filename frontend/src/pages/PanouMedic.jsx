@@ -4,6 +4,7 @@ import { apiFetch } from '../api/client.js'
 import { useAuth } from '../auth/AuthContext.jsx'
 import Antet from '../components/Antet.jsx'
 import { cand, cuVirgula, timpTrecut } from '../format.js'
+import { useAbonare } from '../realtime/useAbonare.js'
 
 const TIPURI = { PULS: 'Puls', TENSIUNE: 'Tensiune', TEMPERATURA: 'Temperatura', GLICEMIE: 'Glicemie' }
 
@@ -26,6 +27,10 @@ export default function PanouMedic() {
       })
       .catch((e) => setEroare(e.message))
   }, [baza])
+
+  // alerta noua sosita live: o punem prima in tabel (daca nu e deja)
+  useAbonare('/user/queue/alerte', (a) =>
+    setAlerte((lista) => (lista && !lista.some((x) => x.id === a.id) ? [a, ...lista] : lista)))
 
   async function marcheazaCitita(id) {
     try {
