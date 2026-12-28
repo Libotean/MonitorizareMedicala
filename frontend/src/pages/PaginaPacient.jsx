@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from 'react'
+import { Link, useParams } from 'react-router-dom'
 import { apiFetch } from '../api/client.js'
 import { useAuth } from '../auth/AuthContext.jsx'
 import Antet from '../components/Antet.jsx'
@@ -23,9 +24,12 @@ function Celula({ text, rau }) {
   return <td className={rau ? 'rau' : undefined}>{text}{rau && ' !'}</td>
 }
 
+// pacientul isi vede datele pe /pacient; medicul, pe /medic/pacienti/:id (fara formular)
 export default function PaginaPacient() {
   const { utilizator } = useAuth()
-  const baza = `/api/pacienti/${utilizator.id}`
+  const { id } = useParams()
+  const eMedic = utilizator.rol === 'MEDIC'
+  const baza = `/api/pacienti/${id ?? utilizator.id}`
   const [pacient, setPacient] = useState(null)
   const [masuratori, setMasuratori] = useState(null)
   const [incarcatLa, setIncarcatLa] = useState(0)
@@ -70,11 +74,14 @@ export default function PaginaPacient() {
     }
   }
 
+  const inapoi = eMedic && <Link to="/medic">Inapoi la pacienti</Link>
+
   if (eroare || !pacient || !masuratori) {
     return (
       <div className="pagina">
         <Antet />
         <main className="continut">
+          {inapoi}
           {eroare ? <p className="eroare" role="alert">{eroare}</p> : <p className="nota">Se incarca...</p>}
         </main>
       </div>
@@ -99,6 +106,7 @@ export default function PaginaPacient() {
       <Antet />
       <main className="continut stiva-mare">
         <div>
+          {inapoi}
           <h1 className="fara-margine">{pacient.prenume} {pacient.nume}</h1>
           <p className="nota">
             {masuratori.length > 0 ? `Ultima valoare ${timpTrecut(masuratori[0].masuratLa)}` : 'Nicio masuratoare inca.'}
@@ -118,7 +126,7 @@ export default function PaginaPacient() {
           </div>
         </section>
 
-        <section>
+        {!eMedic && <section>
           <form className="stiva" onSubmit={salveaza}>
             <div>
               <h2>Adauga manual</h2>
@@ -138,7 +146,7 @@ export default function PaginaPacient() {
             {salvat && <p className="nota" role="status">Masuratoarea a fost salvata.</p>}
             <button type="submit" className="principal stanga" disabled={seTrimite}>Salveaza</button>
           </form>
-        </section>
+        </section>}
 
         <section className="stiva">
           <h2>Istoric</h2>

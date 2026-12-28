@@ -13,6 +13,7 @@ export default function App() {
       <Route path="/login" element={<Login />} />
       <Route path="/inregistrare" element={<Inregistrare />} />
       <Route path="/medic" element={<RutaProtejata rol="MEDIC"><PanouMedic /></RutaProtejata>} />
+      <Route path="/medic/pacienti/:id" element={<RutaProtejata rol="MEDIC"><PaginaPacient /></RutaProtejata>} />
       <Route path="/pacient" element={<RutaProtejata rol="PACIENT"><PaginaPacient /></RutaProtejata>} />
       {/* orice alta adresa: pagina rolului sau login */}
       <Route path="*" element={<Navigate to={rutaPentru(utilizator?.rol)} replace />} />
