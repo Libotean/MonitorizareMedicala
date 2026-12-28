@@ -36,6 +36,8 @@ public class SecurityConfig {
                         .requestMatchers("/api/auth/**", "/error").permitAll()
                         // handshake-ul WebSocket nu poate avea token; autentificarea se face la STOMP CONNECT
                         .requestMatchers("/ws/**").permitAll()
+                        // documentatia API (Swagger UI) e publica; rutele incercate din ea cer tot token
+                        .requestMatchers("/v3/api-docs/**", "/swagger-ui/**", "/swagger-ui.html").permitAll()
                         .requestMatchers("/api/medici/**", "/api/alerte/**").hasRole("MEDIC")
                         .requestMatchers(HttpMethod.POST, "/api/pacienti/*/masuratori").hasRole("PACIENT")
                         .anyRequest().authenticated())
