@@ -1,0 +1,43 @@
+# pornire: copiaza .env.example in .env, apoi docker compose up --build
+# aplicatia: http://localhost:3000
+services:
+  db:
+    image: postgres:18
+    environment:
+      POSTGRES_DB: medmonitor
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+      TZ: Europe/Bucharest
+    volumes:
+      - date_db:/var/lib/postgresql   # datele raman si dupa docker compose down
+    healthcheck:
+      # -h localhost: la prima pornire serverul temporar de initializare raspunde doar pe socket
+      test: ["CMD", "pg_isready", "-h", "localhost", "-U", "postgres"]
+      interval: 5s
+      retries: 10
+
+  backend:
+    build: ./backend
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://db:5432/medmonitor
+      DB_PASSWORD: ${DB_PASSWORD}
+      JWT_SECRET: ${JWT_SECRET}
+      CORS_ORIGINI: http://localhost:3000
+      TZ: Europe/Bucharest   # masuratorile folosesc ora locala
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:8080/v3/api-docs"]
+      interval: 5s
+      retries: 30
+
+  frontend:
+    build: ./frontend
+    ports:
+      - "127.0.0.1:3000:80"   # singurul port deschis, doar pe acest calculator
+    depends_on:
+      backend:
+        condition: service_healthy
+
+volumes:
+  date_db:
